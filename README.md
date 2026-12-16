@@ -1,48 +1,54 @@
-# Morphe Patches for VK Video TV
+<div align="center">
 
-Патчи [Morphe](https://github.com/MorpheApp) для официального Android TV-приложения **VK Видео (`com.vk.tv`)**.
+<img src="assets/banner.svg" alt="VK Video TV Morphe Patches" width="100%">
 
-## Поддерживаемая версия
+<p>
+  <img src="https://img.shields.io/github/v/release/PerfLite/morphe-patches-vk-video-tv?style=flat-square" alt="release">
+  <img src="https://img.shields.io/github/license/PerfLite/morphe-patches-vk-video-tv?style=flat-square" alt="license">
+  <img src="https://img.shields.io/github/languages/top/PerfLite/morphe-patches-vk-video-tv?style=flat-square" alt="language">
+  <img src="https://img.shields.io/github/stars/PerfLite/morphe-patches-vk-video-tv?style=flat-square" alt="stars">
+  <img src="https://img.shields.io/github/downloads/PerfLite/morphe-patches-vk-video-tv/total?style=flat-square" alt="downloads">
+</p>
 
-| Приложение | Пакет | Версия | Min SDK |
-| --- | --- | --- | --- |
-| VK Video TV | `com.vk.tv` | `2.44` (`24475`) | 28 |
+<p>
+  <a href="https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest"><b>⬇️ Скачать</b></a> ·
+  <a href="https://github.com/PerfLite/morphe-patches-vk-video-tv/releases">📦 Все релизы</a>
+</p>
 
-> Проверено на живом Android TV (`armeabi-v7a`): вход в аккаунт, перемотка, качество и воспроизведение без рекламы работают.
+</div>
 
-## Список патчей
+## ⬇️ Скачать
 
-- **`Disable TV video ads`** (`TvVideoAdsPatch.kt`) — отключает pre-roll, mid-roll и post-roll рекламу в плеере (`TvPlayerAdsDelegate.kt`).
-- **`Disable instream ad data & overlay`** (`TvInstreamAdPatch.kt`) — принудительно возвращает `false` для `InstreamAd.canPlay()` / `InstreamAd.autoplayPreroll()` и отключает привязку рекламного оверлея `VideoAdLayout.bind(...)`.
-- **`Disable TV telemetry`** (`TvTelemetryPatch.kt`) — отключает отправку событий `VkMainTracker` и логирование/выгрузку `OneLog` / `OneLogImpl`.
+| Файл | Описание | Ссылка |
+|---|---|---|
+| `patches-1.0.0.jar` | Бандл патчей Morphe для VK Видео TV (`com.vk.tv`) | [Скачать](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest/download/patches-1.0.0.jar) |
 
-## Требования
+> Старые версии и список изменений: [Релизы](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases)
 
-- **JDK 21**
-- GitHub-аккаунт с правом `read:packages` (для загрузки плагина `app.morphe.patches` из GitHub Packages):
-  ```powershell
-  gh auth refresh -s read:packages
-  ```
-- Оригинальный APK или `.apks`-бандл `com.vk.tv` (`2.44`), положенный в корень проекта.
+---
 
-> Модули `:extensions:*` не используются, поэтому для сборки `:patches:jar` и запуска патчера Android SDK 36 не требуется.
+## Описание
 
-## Сборка и патчинг
+Патчи Morphe для официального Android TV-приложения **VK Видео (`com.vk.tv`)** — блокировка видеорекламы и отключение телеметрии. Проверено на живом Android TV (`armeabi-v7a`, версия `2.44`): вход в аккаунт, перемотка, качество и воспроизведение без рекламы работают стабильно.
 
-```powershell
-$env:GITHUB_ACTOR = (gh api user --jq .login)
-$env:GITHUB_TOKEN = (gh auth token)
+### Возможности
 
-# Собрать только JAR с патчами
-.\gradlew.bat :patches:jar
+- **Блокировка видеорекламы (`Disable TV video ads`):** Отключение pre-roll, mid-roll и post-roll вставок в плеере через `TvPlayerAdsDelegate.kt`.
+- **Блокировка данных и оверлея рекламы (`Disable instream ad data & overlay`):** Принудительный возврат `false` для `InstreamAd.canPlay()` и `InstreamAd.autoplayPreroll()`, а также отключение привязки рекламного оверлея `VideoAdLayout.bind(...)`.
+- **Приватность и телеметрия (`Disable TV telemetry`):** Отключение отправки событий в `VkMainTracker` и логирования/выгрузки в `OneLog` / `OneLogImpl`.
 
-# Смержить .apks (при необходимости), пропатчить и подписать -> vk-video-tv-morphe.apk
-.\gradlew.bat :patches:patchVkVideo
+### Установка
+
+Добавьте репозиторий в Morphe Manager как удалённый источник:
+
+```
+https://github.com/PerfLite/morphe-patches-vk-video-tv
 ```
 
-## Установка на Android TV
-
-Так как APK подписан локальным ключом Morphe (`patches/morphe.bks`), при первой установке поверх оригинального `com.vk.tv` нужно удалить оригинал:
+Либо вручную:
+1. Скачайте `patches-1.0.0.jar` со страницы [Релизы](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest).
+2. Примените патчи к исходному APK/APKS **VK Видео TV (`com.vk.tv`, рекомендуется версия `2.44`)**.
+3. Перед первой установкой удалите оригинальный `com.vk.tv` с телевизора (из-за другой подписи) и установите пропатченный APK через флешку, Send Files to TV или ADB:
 
 ```powershell
 adb connect <IP_ТЕЛЕВИЗОРА>:5555
@@ -50,8 +56,23 @@ adb -s <IP_ТЕЛЕВИЗОРА>:5555 uninstall com.vk.tv
 adb -s <IP_ТЕЛЕВИЗОРА>:5555 install -r vk-video-tv-morphe.apk
 ```
 
-Последующие обновления, подписанные тем же `morphe.bks`, ставятся поверх через `adb install -r`.
+### Сборка
 
-## Лицензия
+Требуется JDK 21 и GitHub-токен с правом `read:packages` (`gh auth refresh -s read:packages`):
 
-GNU General Public License v3.0 (см. [LICENSE](LICENSE)).
+```powershell
+$env:GITHUB_ACTOR = (gh api user --jq .login)
+$env:GITHUB_TOKEN = (gh auth token)
+
+# Сборка JAR с патчами
+.\gradlew.bat :patches:jar
+
+# Или мерж .apks, патчинг и подпись напрямую -> vk-video-tv-morphe.apk
+.\gradlew.bat :patches:patchVkVideo
+```
+
+### Лицензия
+
+GPL-3.0 — см. [LICENSE](LICENSE).
+
+<p align="right"><a href="#-скачать">↑ Наверх</a></p>
