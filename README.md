@@ -21,7 +21,7 @@
 
 | Файл | Описание | Ссылка |
 |---|---|---|
-| `patches-1.0.0.jar` | Бандл патчей Morphe для VK Видео TV (`com.vk.tv`) | [Скачать](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest/download/patches-1.0.0.jar) |
+| `patches-1.0.0.mpp` | Бандл патчей Morphe для VK Видео TV (`com.vk.tv`) | [Скачать](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest/download/patches-1.0.0.mpp) |
 
 > Старые версии и список изменений: [Релизы](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases)
 
@@ -46,7 +46,7 @@ https://github.com/PerfLite/morphe-patches-vk-video-tv
 ```
 
 Либо вручную:
-1. Скачайте `patches-1.0.0.jar` со страницы [Релизы](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest).
+1. Скачайте `patches-1.0.0.mpp` со страницы [Релизы](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest).
 2. Примените патчи к исходному APK/APKS **VK Видео TV (`com.vk.tv`, рекомендуется версия `2.44`)**.
 3. Перед первой установкой удалите оригинальный `com.vk.tv` с телевизора (из-за другой подписи) и установите пропатченный APK через флешку, Send Files to TV или ADB:
 
