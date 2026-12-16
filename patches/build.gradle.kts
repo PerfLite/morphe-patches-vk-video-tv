@@ -4,10 +4,10 @@ patches {
     about {
         name = "Patches VK Video TV"
         description = "Patches for VK Video TV (com.vk.tv)"
-        source = "https://github.com/PerfLite/morphe-patches-vk-video"
+        source = "https://github.com/PerfLite/morphe-patches-vk-video-tv"
         author = "PerfLite"
         contact = "na"
-        website = "https://github.com/PerfLite/morphe-patches-vk-video"
+        website = "https://github.com/PerfLite/morphe-patches-vk-video-tv"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
     }
 }
