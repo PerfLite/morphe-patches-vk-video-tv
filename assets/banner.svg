@@ -167,8 +167,6 @@
     </g>
 
     <!-- Text -->
-    <text x="600" y="130" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="600" fill="#ffffff">VK VIDEO TV MORPHE</text>
-    <text x="600" y="182" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#9fb3c8">Без рекламы и телеметрии · Без автоплея и наг-скрина · USB-клавиатура</text>
-    <text x="600" y="232" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#6b7d8f">PerfLite</text>
+    <text x="600" y="152" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="600" fill="#ffffff">VK VIDEO TV MORPHE</text>
   </g>
 </svg>
