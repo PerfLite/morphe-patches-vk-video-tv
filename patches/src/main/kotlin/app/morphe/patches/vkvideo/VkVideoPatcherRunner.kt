@@ -8,7 +8,10 @@ import app.morphe.patcher.apk.ApkUtils.applyTo
 import app.morphe.patcher.dex.BytecodeMode
 import app.morphe.patches.vkvideo.ad.tvInstreamAdPatch
 import app.morphe.patches.vkvideo.ad.tvVideoAdsPatch
+import app.morphe.patches.vkvideo.misc.tvDisableAuthNagPatch
+import app.morphe.patches.vkvideo.misc.tvExternalKeyboardPatch
 import app.morphe.patches.vkvideo.misc.tvTelemetryPatch
+import app.morphe.patches.vkvideo.video.tvDisablePreviewAutoplayPatch
 import kotlinx.coroutines.runBlocking
 import java.io.File
 
@@ -84,7 +87,10 @@ fun main(args: Array<String>) {
         patcher += setOf(
             tvVideoAdsPatch,
             tvInstreamAdPatch,
-            tvTelemetryPatch
+            tvTelemetryPatch,
+            tvDisablePreviewAutoplayPatch,
+            tvExternalKeyboardPatch,
+            tvDisableAuthNagPatch
         )
 
         println("Executing patches...")

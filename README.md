@@ -21,7 +21,7 @@
 
 | Файл | Описание | Ссылка |
 |---|---|---|
-| `patches-1.0.0.mpp` | Бандл патчей Morphe для VK Видео TV (`com.vk.tv`) | [Скачать](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest/download/patches-1.0.0.mpp) |
+| `patches-1.1.0.mpp` | Бандл патчей Morphe для VK Видео TV (`com.vk.tv`) | [Скачать](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest/download/patches-1.1.0.mpp) |
 
 > Старые версии и список изменений: [Релизы](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases)
 
@@ -35,6 +35,9 @@
 
 - **Блокировка видеорекламы (`Disable TV video ads`):** Отключение pre-roll, mid-roll и post-roll вставок в плеере через `TvPlayerAdsDelegate.kt`.
 - **Блокировка данных и оверлея рекламы (`Disable instream ad data & overlay`):** Принудительный возврат `false` для `InstreamAd.canPlay()` и `InstreamAd.autoplayPreroll()`, а также отключение привязки рекламного оверлея `VideoAdLayout.bind(...)`.
+- **Отключение автоплея превью (`Disable TV preview autoplay`):** Плитки на главном экране и в каталоге остаются статичными без автозапуска трейлеров (`TvVideoResource`).
+- **Отключение наг-скрина входа (`Disable TV auth nag-screen`):** Глушит автоматические экраны с предложением входа при запуске и в каталоге, сохраняя ручной вход из профиля.
+- **Поддержка внешней клавиатуры (`Enable external keyboard in TV search`):** Проброс символов, `Backspace` и `Enter` с аппаратной USB/Bluetooth-клавиатуры в поиск (`TvSearchView`).
 - **Приватность и телеметрия (`Disable TV telemetry`):** Отключение отправки событий в `VkMainTracker` и логирования/выгрузки в `OneLog` / `OneLogImpl`.
 
 ### Установка
@@ -46,7 +49,7 @@ https://github.com/PerfLite/morphe-patches-vk-video-tv
 ```
 
 Либо вручную:
-1. Скачайте `patches-1.0.0.mpp` со страницы [Релизы](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest).
+1. Скачайте `patches-1.1.0.mpp` со страницы [Релизы](https://github.com/PerfLite/morphe-patches-vk-video-tv/releases/latest).
 2. Примените патчи к исходному APK/APKS **VK Видео TV (`com.vk.tv`, рекомендуется версия `2.44`)**.
 3. Перед первой установкой удалите оригинальный `com.vk.tv` с телевизора (из-за другой подписи) и установите пропатченный APK через флешку, Send Files to TV или ADB:
 
