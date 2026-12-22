@@ -48,7 +48,7 @@ jobs:
               git log "${PREV_TAG}..${CURRENT_TAG}" --no-merges --pretty=format:"- %s"
               echo ""
               echo ""
-              echo "**Full Changelog**: https://github.com/${GITHUB_REPOSITORY}/compare/${PREV_TAG}...${CURRENT_TAG}"
+              echo "**Полный список изменений**: https://github.com/${GITHUB_REPOSITORY}/compare/${PREV_TAG}...${CURRENT_TAG}"
             else
               git log "${CURRENT_TAG}" --no-merges --pretty=format:"- %s"
               echo ""
